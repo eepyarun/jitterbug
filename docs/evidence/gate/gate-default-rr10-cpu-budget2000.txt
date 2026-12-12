@@ -1,0 +1,13 @@
+run run_9033de9f started on 192.168.122.146:7700; 15s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_RR prio=10  workload=cpu_stress  duration=15s
+metric  p50      p99      p99.9    max      budget  misses
+wake    4294967.34294967.34294967.34294967.32000    14993 (99.95%)
+rtt     911.3    2169.6   3053.2   4071.5   1500    1734 (11.56%)
+  [FAIL] wake.miss_ratio: 0.999533 <= 0.001
+  [FAIL] wake.p999: 4294967.3 <= 2000
+  [FAIL] wake.max: 4294967.3 <= 10000
+  [FAIL] rtt.miss_ratio: 0.1156 <= 0.001
+  [FAIL] rtt.p999: 3053.2 <= 1500
+  [ok] rtt.max: 4071.5 <= 7500
+GATE: FAIL: 5 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999)
+report: /root/jb-ev/gate-default-rr10-cpu-budget2000.json  run=run_9033de9f

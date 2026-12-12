@@ -1,0 +1,34 @@
+# Build host and toolchain
+captured: 2026-12-12T21:27:04Z
+build host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux (WSL2 Ubuntu 22.04 on Windows)
+qcc -V:
+cc: targets available in /root/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64_cxx
+repo commit: 6869d1c
+
+# Clean rebuild: source /root/qnx800/qnxsdp-env.sh && make -C backend/target clean && make -C backend/target
+
+# Binaries (ELF 64-bit, QNX interpreter /usr/lib/ldqnx-64.so.2)
+backend/target/build/x86_64/jitterbug-echo: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f4a58895d65c44bb5faeb03da9ec2ff9, with debug_info, not stripped
+    Class:                             ELF64
+    Type:                              DYN (Position-Independent Executable file)
+    Machine:                           Advanced Micro Devices X86-64
+    [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+    sha256 609220c4b8f04ba18d20e367a93197a3e31ec287079899f653ecdd1ef60d8894  backend/target/build/x86_64/jitterbug-echo
+backend/target/build/x86_64/jitterbug-probe: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=a7d6c7a4b7034851e325208f49df034a, with debug_info, not stripped
+    Class:                             ELF64
+    Type:                              DYN (Position-Independent Executable file)
+    Machine:                           Advanced Micro Devices X86-64
+    [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+    sha256 be0431cfb1e176b7c51f97aee4726368e2862cc0dc394410e21b2df95144c6c0  backend/target/build/x86_64/jitterbug-probe
+backend/target/build/x86_64/jitterbug-stress: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=11dd809e563acf5b5890fbea4443a9bb, with debug_info, not stripped
+    Class:                             ELF64
+    Type:                              DYN (Position-Independent Executable file)
+    Machine:                           Advanced Micro Devices X86-64
+    [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+    sha256 27464e002607288d8457546298394f44590ed04d1bc8caec941d9a340e8bc537  backend/target/build/x86_64/jitterbug-stress

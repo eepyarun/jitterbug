@@ -1,0 +1,11 @@
+Jitterbug
+Copyright 2026 Jitterbug contributors
+
+This product includes software developed for the QNX Global Hackathon 2026.
+
+Jitterbug is an independent project. QNX is a trademark of BlackBerry Limited;
+no endorsement is implied. The QNX Software Development Platform is not
+distributed with this repository and is subject to its own licence terms.
+
+Third-party dependencies (Fastify, Next.js, React, Tailwind CSS, Zod and others)
+are installed from npm and remain under their own licences.

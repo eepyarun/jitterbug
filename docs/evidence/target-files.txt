@@ -1,0 +1,18 @@
+# Deployed binaries on the QNX guest (ls -l /data/jitterbug)
+total 130
+-rwxr-xr-x  1 root root 13792 2026-12-12 21:11 jitterbug-echo
+-rwxr-xr-x  1 root root 38880 2026-12-12 21:11 jitterbug-probe
+-rwxr-xr-x  1 root root 14264 2026-12-12 21:11 jitterbug-stress
+
+# use -i on the guest
+--- ./jitterbug-probe
+No info available in ./jitterbug-probe.
+QNX_BUILDID=(GNU)a7d6c7a4b7034851e325208f49df034a
+--- ./jitterbug-echo
+No info available in ./jitterbug-echo.
+QNX_BUILDID=(GNU)f4a58895d65c44bb5faeb03da9ec2ff9
+--- ./jitterbug-stress
+No info available in ./jitterbug-stress.
+QNX_BUILDID=(GNU)11dd809e563acf5b5890fbea4443a9bb
+
+# file(1) on the guest is not needed: see build-info.txt for ELF details from the build host

@@ -1,0 +1,1 @@
+{"type":"hello","proto":1,"probe_version":"0.1.0","os":"QNX Neutrino","os_release":"8.0.0","arch":"x86pc","hostname":"qnxqemu","cpus":8,"cycles_per_sec":2203945590,"clock_res_ns":1000000,"prio_min":1,"prio_max":253}

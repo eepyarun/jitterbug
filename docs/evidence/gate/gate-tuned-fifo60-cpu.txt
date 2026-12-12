@@ -1,0 +1,13 @@
+run run_702b43e4 started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    722.9    924.9    1319.6   3941.2   200     19916 (99.58%)
+rtt     17.4     50.3     125.9    851.4    150     16 (0.08%)
+  [FAIL] wake.miss_ratio: 0.9958 <= 0.001
+  [FAIL] wake.p999: 1319.6 <= 200
+  [FAIL] wake.max: 3941.2 <= 1000
+  [ok] rtt.miss_ratio: 0.0008 <= 0.001
+  [ok] rtt.p999: 125.9 <= 150
+  [FAIL] rtt.max: 851.4 <= 750
+GATE: FAIL: 4 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.max)
+report: /root/jb-ev/gate-tuned-fifo60-cpu.json  run=run_702b43e4

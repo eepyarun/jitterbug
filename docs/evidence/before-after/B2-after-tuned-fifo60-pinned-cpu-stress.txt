@@ -1,0 +1,29 @@
+
+> jitterbug@0.1.0 gate
+> npm run gate -w backend -- --target 192.168.122.146:7700 --preset tuned-fifo60-pinned --workload cpu_stress --duration-s 30 --out /root/jb-ev/before-after/B2-after-tuned-fifo60-pinned-cpu-stress.json
+
+
+> backend@0.1.0 gate
+> tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60-pinned --workload cpu_stress --duration-s 30 --out /root/jb-ev/before-after/B2-after-tuned-fifo60-pinned-cpu-stress.json
+
+run run_ae3dcd8d started on 192.168.122.146:7700; 30s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=cpu_stress  duration=30s
+metric  p50      p99      p99.9    max      budget  misses
+wake    517.6    898.3    3839.1   11172.7  200     29866 (99.55%)
+rtt     12.7     78.1     453.0    2153.8   150     144 (0.48%)
+  [FAIL] wake.miss_ratio: 0.995533 <= 0.001
+  [FAIL] wake.p999: 3839.1 <= 200
+  [FAIL] wake.max: 11172.7 <= 1000
+  [FAIL] rtt.miss_ratio: 0.0048 <= 0.001
+  [FAIL] rtt.p999: 453.0 <= 150
+  [FAIL] rtt.max: 2153.8 <= 750
+GATE: FAIL: 6 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999, rtt.max)
+report: /root/jb-ev/before-after/B2-after-tuned-fifo60-pinned-cpu-stress.json  run=run_ae3dcd8d
+npm error Lifecycle script `gate` failed with error:
+npm error code 1
+npm error path /root/jitterbug/backend
+npm error workspace backend@0.1.0
+npm error location /root/jitterbug/backend
+npm error command failed
+npm error command sh -c tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60-pinned --workload cpu_stress --duration-s 30 --out /root/jb-ev/before-after/B2-after-tuned-fifo60-pinned-cpu-stress.json
+exit=1

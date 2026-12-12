@@ -1,0 +1,1 @@
+{"running":false,"run":"run_9033de9f","samples":{"wake":15000,"rtt":15000},"last_us":{"wake":4294967.3,"rtt":2713.7},"max_us":{"wake":4294967.3,"rtt":4071.5},"dropped":0}

@@ -1,0 +1,21 @@
+{
+  "name": "jitterbug",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "concurrently -k -n api,ui -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:mock": "cross-env USE_MOCK=true npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "gate": "npm run gate -w backend --",
+    "target:build": "npm run target:build -w backend",
+    "target:up": "npm run target:up -w backend",
+    "target:status": "npm run target:status -w backend",
+    "target:down": "npm run target:down -w backend",
+    "target:evidence": "npm run target:evidence -w backend"
+  },
+  "devDependencies": { "concurrently": "^9.0.0", "cross-env": "^7.0.3" }
+}

@@ -1,0 +1,13 @@
+run run_870bc07a started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_RR prio=10  workload=idle  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    942.0    1184.6   1367.4   2305.4   200     14126 (70.63%)
+rtt     10.2     136.8    197.4    378.0    150     120 (0.60%)
+  [FAIL] wake.miss_ratio: 0.7063 <= 0.001
+  [FAIL] wake.p999: 1367.4 <= 200
+  [FAIL] wake.max: 2305.4 <= 1000
+  [FAIL] rtt.miss_ratio: 0.006 <= 0.001
+  [FAIL] rtt.p999: 197.4 <= 150
+  [ok] rtt.max: 378.0 <= 750
+GATE: FAIL: 5 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999)
+report: /root/jb-ev/gate-default-rr10-idle.json  run=run_870bc07a

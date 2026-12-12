@@ -1,0 +1,29 @@
+
+> jitterbug@0.1.0 gate
+> npm run gate -w backend -- --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 30 --wake-budget-us 10000 --rtt-budget-us 1500 --out /root/jb-ev/before-after/A-before-default-rr10-cpu-stress-budget10000.json
+
+
+> backend@0.1.0 gate
+> tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 30 --wake-budget-us 10000 --rtt-budget-us 1500 --out /root/jb-ev/before-after/A-before-default-rr10-cpu-stress-budget10000.json
+
+run run_19354dd7 started on 192.168.122.146:7700; 30s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_RR prio=10  workload=cpu_stress  duration=30s
+metric  p50      p99      p99.9    max      budget  misses
+wake    4294967.34294967.34294967.34294967.310000   29985 (99.95%)
+rtt     910.0    2256.8   3028.3   4059.4   1500    3538 (11.79%)
+  [FAIL] wake.miss_ratio: 0.9995 <= 0.001
+  [FAIL] wake.p999: 4294967.3 <= 10000
+  [FAIL] wake.max: 4294967.3 <= 50000
+  [FAIL] rtt.miss_ratio: 0.117933 <= 0.001
+  [FAIL] rtt.p999: 3028.3 <= 1500
+  [ok] rtt.max: 4059.4 <= 7500
+GATE: FAIL: 5 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999)
+report: /root/jb-ev/before-after/A-before-default-rr10-cpu-stress-budget10000.json  run=run_19354dd7
+npm error Lifecycle script `gate` failed with error:
+npm error code 1
+npm error path /root/jitterbug/backend
+npm error workspace backend@0.1.0
+npm error location /root/jitterbug/backend
+npm error command failed
+npm error command sh -c tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 30 --wake-budget-us 10000 --rtt-budget-us 1500 --out /root/jb-ev/before-after/A-before-default-rr10-cpu-stress-budget10000.json
+exit=1

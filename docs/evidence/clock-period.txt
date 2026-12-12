@@ -1,0 +1,12 @@
+# Clock tick on the QNX 8.0.0 QSTI QEMU guest, and an attempt to lower it as root.
+# Program: ClockPeriod(CLOCK_REALTIME, ...) and clock_getres(CLOCK_MONOTONIC), compiled with qcc -Vgcc_ntox86_64.
+before: clock_getres(MONOTONIC)=1000000 ns  ClockPeriod=1000000 ns
+--- root set 100000
+set 100000 rc=-1 errno=48 (Not supported) old=1000000
+after period=1000000 ns getres=1000000 ns
+--- root set 50000
+set 50000 rc=-1 errno=48 (Not supported) old=1000000
+after period=1000000 ns getres=1000000 ns
+--- root set 250000
+set 250000 rc=-1 errno=48 (Not supported) old=1000000
+after period=1000000 ns getres=1000000 ns

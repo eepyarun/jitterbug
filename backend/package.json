@@ -1,0 +1,36 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Jitterbug host collector (REST + SSE), simulated QNX probe, CLI gate, and on-target QNX 8.0 C code",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "jitterbug-gate": "dist/cli/gate.js" },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "smoke": "node smoke_test.mjs",
+    "gate": "tsx src/cli/gate.ts",
+    "sim:probe": "tsx src/sim/fake-probe-main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "target:build": "node scripts/wsl-run.mjs target/scripts/build.sh",
+    "target:up": "node scripts/wsl-run.mjs target/scripts/qemu_up.sh",
+    "target:status": "node scripts/wsl-run.mjs target/scripts/status.sh",
+    "target:down": "node scripts/wsl-run.mjs target/scripts/qemu_down.sh",
+    "target:evidence": "node scripts/wsl-run.mjs target/scripts/capture_evidence.sh"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "fastify": "^5.2.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

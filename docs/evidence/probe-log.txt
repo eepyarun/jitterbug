@@ -1,0 +1,124 @@
+jitterbug-probe 0.1.0 listening on 0.0.0.0:7700 (proto 1, bindir /data/jitterbug)
+jitterbug-probe: client connected
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_b91a0be9 workload=cpu_stress policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_b91a0be9 started: SCHED_RR prio=10 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_b91a0be9 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_2c21f64f workload=cpu_stress policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_2c21f64f started: SCHED_FIFO prio=60 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_2c21f64f finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_5707bbd8 workload=cpu_stress policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_5707bbd8 started: SCHED_RR prio=10 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_5707bbd8 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_702b43e4 workload=cpu_stress policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_702b43e4 started: SCHED_FIFO prio=60 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_702b43e4 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_870bc07a workload=idle policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_870bc07a started: SCHED_RR prio=10 period=1000us duration=20s workload=0 stress=0
+jitterbug-probe: run run_870bc07a finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_0ca262c9 workload=idle policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_0ca262c9 started: SCHED_FIFO prio=60 period=1000us duration=20s workload=0 stress=0
+jitterbug-probe: run run_0ca262c9 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_366a0248 workload=idle policy=SCHED_FIFO priority=60 runmask=1 mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_366a0248 started: SCHED_FIFO prio=60 period=1000us duration=20s workload=0 stress=0
+jitterbug-probe: run run_366a0248 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_f1b342bd workload=io_stress policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_f1b342bd started: SCHED_FIFO prio=60 period=1000us duration=20s workload=2 stress=8
+jitterbug-probe: run run_f1b342bd finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_803743e0 workload=idle policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_803743e0 started: SCHED_RR prio=10 period=1000us duration=20s workload=0 stress=0
+jitterbug-probe: run run_803743e0 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_dc797269 workload=idle policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_dc797269 started: SCHED_FIFO prio=60 period=1000us duration=20s workload=0 stress=0
+jitterbug-probe: run run_dc797269 finished (wake=20000 rtt=20000 dropped=0)
+jitterbug-probe: cmd: QUIT
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_8b3d3f95 workload=cpu_stress policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_8b3d3f95 started: SCHED_RR prio=10 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_8b3d3f95 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_b80657b1 workload=cpu_stress policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=20 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_b80657b1 started: SCHED_FIFO prio=60 period=1000us duration=20s workload=1 stress=8
+jitterbug-probe: run run_b80657b1 finished (wake=20000 rtt=20000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: QUIT
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_9ab8320b workload=idle policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_9ab8320b started: SCHED_RR prio=10 period=1000us duration=15s workload=0 stress=0
+jitterbug-probe: run run_9ab8320b finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_0ec470ac workload=idle policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_0ec470ac started: SCHED_FIFO prio=60 period=1000us duration=15s workload=0 stress=0
+jitterbug-probe: run run_0ec470ac finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_fc2cdee7 workload=cpu_stress policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_fc2cdee7 started: SCHED_RR prio=10 period=1000us duration=15s workload=1 stress=8
+jitterbug-probe: run run_fc2cdee7 finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_98911159 workload=idle policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_98911159 started: SCHED_FIFO prio=60 period=1000us duration=15s workload=0 stress=0
+jitterbug-probe: run run_98911159 finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_a893b608 workload=cpu_stress policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_a893b608 started: SCHED_FIFO prio=60 period=1000us duration=15s workload=1 stress=8
+jitterbug-probe: run run_a893b608 finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_6bc56b6e workload=idle policy=SCHED_FIFO priority=60 runmask=none mlockall=1 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_6bc56b6e started: SCHED_FIFO prio=60 period=1000us duration=15s workload=0 stress=0
+jitterbug-probe: run run_6bc56b6e finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: cmd: START run=run_9033de9f workload=cpu_stress policy=SCHED_RR priority=10 runmask=none mlockall=0 period_us=1000 payload_bytes=64 duration_s=15 stress_threads=0 stress_priority=10 stress_policy=SCHED_RR measure=wake,rtt
+jitterbug-probe: run run_9033de9f started: SCHED_RR prio=10 period=1000us duration=15s workload=1 stress=8
+jitterbug-probe: run run_9033de9f finished (wake=15000 rtt=15000 dropped=0)jitterbug-probe: cmd: QUIT
+
+jitterbug-probe: client disconnected
+jitterbug-probe: client connected
+jitterbug-probe: client disconnected

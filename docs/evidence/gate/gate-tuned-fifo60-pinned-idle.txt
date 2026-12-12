@@ -1,0 +1,13 @@
+run run_366a0248 started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=idle  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    953.1    1225.8   1473.3   1803.9   200     12976 (64.88%)
+rtt     8.8      36.4     85.4     398.4    150     2 (0.01%)
+  [FAIL] wake.miss_ratio: 0.6488 <= 0.001
+  [FAIL] wake.p999: 1473.3 <= 200
+  [FAIL] wake.max: 1803.9 <= 1000
+  [ok] rtt.miss_ratio: 0.0001 <= 0.001
+  [ok] rtt.p999: 85.4 <= 150
+  [ok] rtt.max: 398.4 <= 750
+GATE: FAIL: 3 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max)
+report: /root/jb-ev/gate-tuned-fifo60-pinned-idle.json  run=run_366a0248

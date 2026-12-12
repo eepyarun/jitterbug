@@ -1,0 +1,14 @@
+run run_b14e01d1 started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    761.9    997.5    2335.0   6360.6   200     19868 (99.34%)
+rtt     15.8     49.0     197.3    1492.2   150     33 (0.17%)
+  [FAIL] wake.miss_ratio: 0.9934 <= 0.001
+  [FAIL] wake.p999: 2335.0 <= 200
+  [FAIL] wake.max: 6360.6 <= 1000
+  [FAIL] rtt.miss_ratio: 0.00165 <= 0.001
+  [FAIL] rtt.p999: 197.3 <= 150
+  [FAIL] rtt.max: 1492.2 <= 750
+GATE: FAIL: 6 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999, rtt.max)
+report: /root/jb-ev/before-after/cli-B-after-tuned-fifo60-cpu-stress.json  run=run_b14e01d1
+exit=1

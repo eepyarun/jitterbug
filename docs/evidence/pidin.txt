@@ -1,0 +1,270 @@
+# pidin on the guest, run as root via sudo (qnxuser cannot see root processes)
+     pid tid name                         prio STATE          Blocked                     
+       1   1 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   2 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   3 /proc/boot/procnto-smp-instr   0f READY                                      
+       1   4 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   5 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   6 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   7 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   8 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   9 /proc/boot/procnto-smp-instr 255i READY                                      
+       1  10 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  11 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  12 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  13 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  14 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  15 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  16 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1  17 /proc/boot/procnto-smp-instr 254i READY                                      
+       1  18 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  19 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  20 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  21 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  22 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  23 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  24 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1  25 /proc/boot/procnto-smp-instr   1f NANOSLEEP                                  
+       1  26 /proc/boot/procnto-smp-instr  10r ???                                        
+       1  27 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  28 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  29 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  30 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  31 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  32 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  33 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  34 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  35 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  36 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  37 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  38 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  39 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  40 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  41 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  42 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  43 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  44 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  45 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  46 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  47 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  48 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  49 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  50 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  51 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  52 /proc/boot/procnto-smp-instr  10r RUNNING                                    
+       1  53 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  54 /proc/boot/procnto-smp-instr  21r RECEIVE        1                           
+       1  55 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  56 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  57 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  58 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+   16386   1 proc/boot/slm                 30r RECEIVE        2                           
+   16386   2 proc/boot/slm                 10r DEAD                                       
+   16386   3 proc/boot/slm                 30r CONDVAR        (0x21ee03bf90)              
+   20483   1 proc/boot/slogger2            10r RECEIVE        1                           
+   20484   1 proc/boot/pci-server          10r RECEIVE        1                           
+   20484   2 proc/boot/pci-server          10r RECEIVE        1                           
+   20484   3 proc/boot/pci-server          10r RECEIVE        1                           
+   20484   4 proc/boot/pci-server          10r RECEIVE        1                           
+   32773   1 proc/boot/devb-eide           10r SIGWAITINFO                                
+   32773   2 proc/boot/devb-eide           21r RECEIVE        1                           
+   32773   3 proc/boot/devb-eide          254i INTR                                       
+   32773   4 proc/boot/devb-eide           21r RECEIVE        2                           
+   32773   5 proc/boot/devb-eide          254i INTR                                       
+   32773   6 proc/boot/devb-eide           10r RECEIVE        4                           
+   32773   7 proc/boot/devb-eide           10r RECEIVE        5                           
+   32773   8 proc/boot/devb-eide           10r RECEIVE        6                           
+   32773   9 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  10 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  11 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  12 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  13 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  14 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  15 proc/boot/devb-eide           10r RECEIVE        3                           
+   32773  16 proc/boot/devb-eide           10r RECEIVE        3                           
+   81926   1 system/bin/random             10r SIGWAITINFO                                
+   81926   2 system/bin/random             10r NANOSLEEP                                  
+   81926   3 system/bin/random             10r RECEIVE        1                           
+   81926   4 system/bin/random             10r RECEIVE        2                           
+   81927   1 proc/boot/devc-ser8250        24r RECEIVE        1                           
+   81927   2 proc/boot/devc-ser8250       254i INTR                                       
+   81927   3 proc/boot/devc-ser8250       254i INTR                                       
+   81928   1 system/bin/pipe               10r SIGWAITINFO                                
+   81928   2 system/bin/pipe               10r RECEIVE        1                           
+   81928   3 system/bin/pipe               10r RECEIVE        1                           
+   81928   4 system/bin/pipe               10r RECEIVE        1                           
+   81928   5 system/bin/pipe               10r RECEIVE        1                           
+   81929   1 system/bin/dumper             10r RECEIVE        1                           
+   81929   2 system/bin/dumper             10r RECEIVE        2                           
+   81930   1 system/bin/devc-pty           20r RECEIVE        1                           
+   81931   1 system/bin/io-sock            21r SIGWAITINFO                                
+   81931   2 system/bin/io-sock            21r SIGWAITINFO                                
+   81931   3 system/bin/io-sock            21r SEM            57d4f931d8                  
+   81931   4 system/bin/io-sock            21r SEM            57d4f930d8                  
+   81931   5 system/bin/io-sock            21r SEM            57d4f92ed8                  
+   81931   6 system/bin/io-sock            21r SEM            57d4f92dd8                  
+   81931   7 system/bin/io-sock            21r SEM            57d4f92cd8                  
+   81931   8 system/bin/io-sock            21r SEM            57d4f92bd8                  
+   81931   9 system/bin/io-sock            21r SEM            57d4f92ad8                  
+   81931  10 system/bin/io-sock            21r SEM            57d4f929d8                  
+   81931  11 system/bin/io-sock            21r SEM            57d4f928d8                  
+   81931  12 system/bin/io-sock            21r SEM            57d4f927d8                  
+   81931  13 system/bin/io-sock            21r SEM            57d4f926d8                  
+   81931  14 system/bin/io-sock            21r SEM            57d4f925d8                  
+   81931  15 system/bin/io-sock            21r SEM            57d4f924d8                  
+   81931  16 system/bin/io-sock            21r SEM            57d4f923d8                  
+   81931  17 system/bin/io-sock            21r SEM            57d4f922d8                  
+   81931  18 system/bin/io-sock            21r RECEIVE        9                           
+   81931  19 system/bin/io-sock            21r RECEIVE        10                          
+   81931  20 system/bin/io-sock            21r RECEIVE        11                          
+   81931  21 system/bin/io-sock            21r RECEIVE        12                          
+   81931  22 system/bin/io-sock            21r RECEIVE        13                          
+   81931  23 system/bin/io-sock            21r RECEIVE        14                          
+   81931  24 system/bin/io-sock            21r RECEIVE        15                          
+   81931  25 system/bin/io-sock            21r RECEIVE        16                          
+   81931  26 system/bin/io-sock            21r RECEIVE        17                          
+   81931  27 system/bin/io-sock            21r RECEIVE        18                          
+   81931  28 system/bin/io-sock            21r RECEIVE        19                          
+   81931  29 system/bin/io-sock            21r SEM            57d4f912d8                  
+   81931  30 system/bin/io-sock            21r SEM            57d4f904d8                  
+   81931  31 system/bin/io-sock            21r CONDVAR        (0x57d4cce14c)              
+   81931  32 system/bin/io-sock            21r CONDVAR        (0x57d4cce1cc)              
+   81931  33 system/bin/io-sock            21r RECEIVE        20                          
+   81931  34 system/bin/io-sock            21r RECEIVE        21                          
+   81931  35 system/bin/io-sock            21r RECEIVE        22                          
+   81931  36 system/bin/io-sock            21r CONDVAR        (0x57d4ccdbcc)              
+   81931  37 system/bin/io-sock            21r RECEIVE        1                           
+   81931  38 system/bin/io-sock            21r RECEIVE        1                           
+   81931  39 system/bin/io-sock            21r RECEIVE        2                           
+   81931  40 system/bin/io-sock            21r RECEIVE        2                           
+   81931  41 system/bin/io-sock            21r RECEIVE        3                           
+   81931  42 system/bin/io-sock            21r RECEIVE        3                           
+   81931  43 system/bin/io-sock            21r RECEIVE        4                           
+   81931  44 system/bin/io-sock            21r RECEIVE        4                           
+   81931  45 system/bin/io-sock            21r RECEIVE        5                           
+   81931  46 system/bin/io-sock            21r RECEIVE        5                           
+   81931  47 system/bin/io-sock            21r RECEIVE        6                           
+   81931  48 system/bin/io-sock            21r RECEIVE        6                           
+   81931  49 system/bin/io-sock            21r RECEIVE        7                           
+   81931  50 system/bin/io-sock            21r RECEIVE        7                           
+   81931  51 system/bin/io-sock            21r RECEIVE        8                           
+   81931  52 system/bin/io-sock            21r RECEIVE        8                           
+   81931  53 system/bin/io-sock            21r SEM            57d5dc45d8                  
+   81931  54 system/bin/io-sock            21r SEM            57d5dc44d8                  
+   81931  55 system/bin/io-sock            21r SEM            57d5dc43d8                  
+   81931  56 system/bin/io-sock            21r SEM            57d5dc42d8                  
+   81931  57 system/bin/io-sock            21r SEM            57d5dc41d8                  
+   81931  58 system/bin/io-sock            21r SEM            57d5dc40d8                  
+   81931  59 system/bin/io-sock            21r SEM            57d5dc3ed8                  
+   81931  60 system/bin/io-sock            21r SEM            57d5dc3dd8                  
+   81931  61 system/bin/io-sock            21r SEM            57d5dc3cd8                  
+   81931  62 system/bin/io-sock            21r SEM            57d5dc38d8                  
+   81931  63 system/bin/io-sock            21r RECEIVE        2                           
+   81931  64 system/bin/io-sock            21r RECEIVE        7                           
+   81931  65 system/bin/io-sock            21r INTR                                       
+   81931  66 system/bin/io-sock            21r INTR                                       
+   81931  67 system/bin/io-sock            21r INTR                                       
+   81931  68 system/bin/io-sock            21r SEM            57d5dc32d8                  
+   81931  69 system/bin/io-sock            21r SEM            57d5dc31d8                  
+   81931  70 system/bin/io-sock            21r RECEIVE        7                           
+   81931  71 system/bin/io-sock            21r RECEIVE        3                           
+   81931  72 system/bin/io-sock            21r RECEIVE        4                           
+   81931  73 system/bin/io-sock            21r RECEIVE        1                           
+   81931  74 system/bin/io-sock            21r RECEIVE        5                           
+   81932   1 system/bin/mqueue             30r RECEIVE        1                           
+   81933   1 system/bin/io-usb-otg         10r SIGWAITINFO                                
+   81933   2 system/bin/io-usb-otg         10r CONDVAR        (0x361dc878e0)              
+   81933   3 system/bin/io-usb-otg         10r CONDVAR        (0x361dc88400)              
+   81933   4 system/bin/io-usb-otg         10r CONDVAR        (0x361dc88f20)              
+   81933   5 system/bin/io-usb-otg         21r RECEIVE        1                           
+   81933   6 system/bin/io-usb-otg         10r RECEIVE        2                           
+   81933   7 system/bin/io-usb-otg         21r RECEIVE        1                           
+   81933   8 system/bin/io-usb-otg         21r RECEIVE        1                           
+   81934   1 proc/boot/fsevmgr             10r SIGWAITINFO                                
+   81934   2 proc/boot/fsevmgr             10r RECEIVE        1                           
+   81934   3 proc/boot/fsevmgr             10r RECEIVE        2                           
+  135186   1 system/bin/dhcpcd             10r SIGWAITINFO                                
+  155663   1 system/bin/qconn              10r SIGWAITINFO                                
+  155663   2 system/bin/qconn              10r RECEIVE        1                           
+  184339   1 system/bin/io-hid             10r SIGWAITINFO                                
+  184339   2 system/bin/io-hid             21r RECEIVE        1                           
+  184339   3 system/bin/io-hid             10r RECEIVE        3                           
+  184339   4 system/bin/io-hid             10r RECEIVE        2                           
+  184339   5 system/bin/io-hid             10r RECEIVE        2                           
+  184339   6 system/bin/io-hid            254i INTR                                       
+  184339   7 system/bin/io-hid             10r RECEIVE        4                           
+  184339   8 system/bin/io-hid            254i INTR                                       
+  249881   1 system/bin/screen             10r SIGWAITINFO                                
+  249881   2 system/bin/screen             15r CONDVAR        (0x3c232230fc)              
+  249881   3 system/bin/screen             15r NANOSLEEP                                  
+  249881   4 system/bin/screen             10r CONDVAR        (0x2d05243088)              
+  249881   5 system/bin/screen             15r CONDVAR        (0x3c23227f48)              
+  249881   6 system/bin/screen             10r NANOSLEEP                                  
+  249881   7 system/bin/screen             10r RECEIVE        2                           
+  249881   8 system/bin/screen             10r RECEIVE        2                           
+  249881   9 system/bin/screen             10r RECEIVE        2                           
+  249881  10 system/bin/screen             10r RECEIVE        2                           
+  249881  11 system/bin/screen             10r RECEIVE        2                           
+  249881  12 system/bin/screen             10r RECEIVE        2                           
+  249881  13 system/bin/screen             10r REPLY          184339                      
+  290842   1 system/bin/drm-virtio         10r SIGWAITINFO                                
+  290842   2 system/bin/drm-virtio         10r CONDVAR        (0x439d485250)              
+  290842   3 system/bin/drm-virtio         10r CONDVAR        (0x525b2e7250)              
+  290842   4 system/bin/drm-virtio         10r CONDVAR        (0x439d487050)              
+  290842   5 system/bin/drm-virtio         10r CONDVAR        (0x525b2ea050)              
+  290842   6 system/bin/drm-virtio         10r CONDVAR        (0x525b2ea450)              
+  290842   7 system/bin/drm-virtio         10r CONDVAR        (0x525b2ea850)              
+  290842   8 system/bin/drm-virtio         10r CONDVAR        (0x525b2eac50)              
+  290842   9 system/bin/drm-virtio         10r CONDVAR        (0x525b2eb050)              
+  290842  10 system/bin/drm-virtio         10r CONDVAR        (0x525b2eb450)              
+  290842  11 system/bin/drm-virtio         10r CONDVAR        (0x525b2eb850)              
+  290842  12 system/bin/drm-virtio         63r RECEIVE        1                           
+  290842  13 system/bin/drm-virtio         10r CONDVAR        (0x525b2ec050)              
+  290842  14 system/bin/drm-virtio         10r CONDVAR        (0x525b2ec450)              
+  290842  15 system/bin/drm-virtio         10r RECEIVE        2                           
+  290842  16 system/bin/drm-virtio         10r CONDVAR        (0x525b2f6650)              
+  290842  17 system/bin/drm-virtio         15r RECEIVE        3                           
+  290842  18 system/bin/drm-virtio         10r CONDVAR        (0x525b319a50)              
+  290842  19 system/bin/drm-virtio         10r NANOSLEEP                                  
+  290842  20 system/bin/drm-virtio         15r RECEIVE        4                           
+  290842  21 system/bin/drm-virtio        140r CONDVAR        (0x525b349250)              
+  290842  22 system/bin/drm-virtio        254i INTR                                       
+  290842  23 system/bin/drm-virtio         10r RECEIVE        4                           
+  290842  24 system/bin/drm-virtio         15r RECEIVE        4                           
+  290842  25 system/bin/drm-virtio         15r RECEIVE        3                           
+  290842  26 system/bin/drm-virtio         10r RECEIVE        2                           
+  290842  27 system/bin/drm-virtio         10r RECEIVE        2                           
+  290842  28 system/bin/drm-virtio         15r RECEIVE        3                           
+  290842  29 system/bin/drm-virtio         15r RECEIVE        4                           
+  319516   1 system/bin/sensor             10r SIGWAITINFO                                
+  319516   2 system/bin/sensor             10r RECEIVE        1                           
+  319516   3 system/bin/sensor             10r CONDVAR        (0x3fe87af86c)              
+  319516   4 system/bin/sensor             10r RECEIVE        1                           
+  319516   5 system/bin/sensor             10r RECEIVE        1                           
+  479259   1 system/bin/mm-renderer        10r SIGWAITINFO                                
+  479259   2 system/bin/mm-renderer        10r RECEIVE        1                           
+  479259   3 system/bin/mm-renderer        10r RECEIVE        1                           
+  479259   4 system/bin/mm-renderer        10r RECEIVE        1                           
+  479259   5 system/bin/mm-renderer        10r RECEIVE        1                           
+  700440   1 system/bin/vncserv            10r NANOSLEEP                                  
+  700440   2 system/bin/vncserv            10r SIGWAITINFO                                
+ 1753117   1 system/bin/fullscreen-winmgr  10r REPLY          249881                      
+ 9814032   1 system/bin/demolauncher       10r REPLY          249881                      
+ 9814032   2 system/bin/demolauncher       10r REPLY          81931                       
+ 9822225   1 system/bin/login              10r REPLY          81927                       
+ 9854996   1 bin/sh                        10r SIGSUSPEND                                 
+ 9904150   1 usr/bin/sshd                  10r SIGWAITINFO                                
+10035230   1 system/bin/mdnsd              10r SIGWAITINFO                                
+10039319   1 system/bin/dns-sd             10r SIGWAITINFO                                
+10981408   1 usr/lib/ssh/sshd-session      10r SIGWAITINFO                                
+10993697   1 usr/lib/ssh/sshd-session      10r SIGWAITINFO                                
+11005988   1 usr/bin/sh                    10r REPLY          1                           
+11005989   1 ./jitterbug-probe             10r SIGWAITINFO                                
+11005989   2 ./jitterbug-probe             10r RECEIVE        1                           
+12664853   1 usr/lib/ssh/sshd-session      10r SIGWAITINFO                                
+12677151   1 usr/lib/ssh/sshd-session      10r REPLY          81931                       
+12677154   1 system/bin/sudo               10r SIGWAITINFO                                
+12685347   1 usr/bin/pidin                 10r REPLY          1                           
+
+# pidin args, jitterbug processes
+pidin: 'args' invalid or ambiguous shorthand

@@ -1,0 +1,29 @@
+# Example: fail CI when a tail-latency budget is broken on a QNX 8.0 target.
+# Requires the QNX SDP 8.0 on the runner, the target binaries deployed, and jitterbug-probe
+# listening on the target (see README "Build & run on QNX 8.0"). Without a target, add --simulate
+# to exercise the same flow against the simulated probe.
+name: jitterbug-gate
+on: [push, pull_request]
+jobs:
+  latency-budget:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Build on-target binaries with qcc
+        run: source "$QNX_SDP_DIR/qnxsdp-env.sh" && make -C target
+      - name: Gate on tail latency
+        run: |
+          npm run gate -- --target "$QNX_TARGET_IP:7700" \
+            --preset tuned-fifo60 --workload cpu_stress \
+            --wake-budget-us 200 --rtt-budget-us 150 \
+            --out jitterbug-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jitterbug-report
+          path: jitterbug-report.json
+# Exit codes: 0 PASS, 1 gate FAIL, 2 usage, 3 target unreachable, 4 run incomplete, 5 internal.

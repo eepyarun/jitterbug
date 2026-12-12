@@ -1,0 +1,14 @@
+run run_808853da started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_RR prio=10  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    4294967.34294967.34294967.34294967.3200     20000 (100.00%)
+rtt     910.7    2309.1   3041.2   3714.0   150     16862 (84.31%)
+  [FAIL] wake.miss_ratio: 1.0 <= 0.001
+  [FAIL] wake.p999: 4294967.3 <= 200
+  [FAIL] wake.max: 4294967.3 <= 1000
+  [FAIL] rtt.miss_ratio: 0.8431 <= 0.001
+  [FAIL] rtt.p999: 3041.2 <= 150
+  [FAIL] rtt.max: 3714.0 <= 750
+GATE: FAIL: 6 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999, rtt.max)
+report: /root/jb-ev/before-after/cli-A-before-default-rr10-cpu-stress.json  run=run_808853da
+exit=1

@@ -1,0 +1,14 @@
+run run_a4b03353 started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_RR prio=10  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    4294967.34294967.34294967.34294967.310000   19987 (99.94%)
+rtt     911.6    2172.4   3050.6   3970.8   1500    2290 (11.45%)
+  [FAIL] wake.miss_ratio: 0.99935 <= 0.001
+  [FAIL] wake.p999: 4294967.3 <= 10000
+  [FAIL] wake.max: 4294967.3 <= 50000
+  [FAIL] rtt.miss_ratio: 0.1145 <= 0.001
+  [FAIL] rtt.p999: 3050.6 <= 1500
+  [ok] rtt.max: 3970.8 <= 7500
+GATE: FAIL: 5 of 6 rules failed (wake.miss_ratio, wake.p999, wake.max, rtt.miss_ratio, rtt.p999)
+report: /root/jb-ev/before-after/cli-A-before-default-rr10-cpu-stress-qemu-budget.json  run=run_a4b03353
+exit=1
