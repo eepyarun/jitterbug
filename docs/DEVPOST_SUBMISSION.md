@@ -4,7 +4,7 @@
 **Tagline:** Real-time deadline budgets, enforced in CI, on the actual QNX 8.0 target.
 **Track:** QNX Global Hackathon, Developer Tooling & Host Tools category, plus the Best use of QNX-specific Technologies bonus.
 **Repository:** https://github.com/eepyarun/jitterbug
-**Video:** <<YouTube URL>>
+**Video:** https://www.youtube.com/watch?v=HT6x2hSi-a8
 
 All figures come from `docs/evidence/`. They are QEMU timings that show Jitterbug runs on QNX 8.0, not hardware benchmarks. This file matches `docs/SUBMISSION.md`.
 

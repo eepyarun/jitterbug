@@ -1,6 +1,6 @@
 # Jitterbug: Devpost submission draft
 
-> Draft for the Devpost project page. All figures below are taken from `docs/evidence/` and are QEMU timings, not hardware benchmarks. `<<video URL>>` is filled in once the video is uploaded.
+> Draft for the Devpost project page. All figures below are taken from `docs/evidence/` and are QEMU timings, not hardware benchmarks.
 
 **Tagline:** Real-time deadline budgets, enforced in CI, on the actual QNX target.
 
@@ -12,7 +12,7 @@ Real-time systems fail in the worst case, not on the average. A system can pass 
 
 ## Headline result
 
-**On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. The tuned configuration (SCHED_FIFO, priority 60, memory locked) held wake-up p99 at 675.8 µs and cut message round-trip p99.9 from 3007.0 µs to 119.3 µs (about 25×). With budgets sized for the QEMU guest, Jitterbug's gate turned that difference into an automatic FAIL → PASS.**
+**On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. The tuned configuration (SCHED_FIFO, priority 60, memory locked) held wake-up p99 at 675.8 µs and cut message round-trip p99.9 from 3007.0 µs to 119.3 µs (about 25×). With budgets sized for the QEMU guest, Jitterbug's gate turned that difference into an automatic FAIL → PASS. The demo video shows a newer pair recorded at the 15000/1500 µs QEMU budgets: wake-up p99.9 went from the saturated ceiling to 3375.5 µs, and round-trip p99.9 from 7052.5 µs to 969.7 µs (−86%).**
 
 ## Inspiration
 
@@ -122,6 +122,6 @@ QNX SDP 8.0 · `qcc` · QNX 8.0 QEMU quickstart image · QNX native message pass
 ## Links
 
 - Repository: https://github.com/eepyarun/jitterbug
-- Video: <<video URL>>
+- Video: https://www.youtube.com/watch?v=HT6x2hSi-a8
 - Build & run on QNX 8.0: see the README section of the same name
 - Evidence: `docs/evidence/README.md`

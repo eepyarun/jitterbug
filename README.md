@@ -6,7 +6,7 @@
 
 ## Result on QNX 8.0 (QEMU)
 
-> **On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. The tuned configuration (SCHED_FIFO, priority 60, memory locked) held wake-up p99 at 675.8 µs and cut message round-trip p99.9 from 3007.0 µs to 119.3 µs (about 25×). With budgets sized for the QEMU guest, Jitterbug's gate turned that difference into an automatic FAIL → PASS.**
+> **On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. The tuned configuration (SCHED_FIFO, priority 60, memory locked) held wake-up p99 at 675.8 µs and cut message round-trip p99.9 from 3007.0 µs to 119.3 µs (about 25×). With budgets sized for the QEMU guest, Jitterbug's gate turned that difference into an automatic FAIL → PASS. The demo video shows a newer pair recorded at the 15000/1500 µs QEMU budgets: wake-up p99.9 went from the saturated ceiling to 3375.5 µs, and round-trip p99.9 from 7052.5 µs to 969.7 µs (−86%).**
 
 | CPU stress, 1 ms period, 20 s | A: default `SCHED_RR` prio 10 | B: `SCHED_FIFO` prio 60 + `mlockall` |
 |---|---|---|
