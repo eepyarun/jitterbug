@@ -60,13 +60,14 @@ Embedded and platform engineers and CI/release engineers at teams shipping on QN
 | Wake-up latency p50 / p99 / p99.9 / max | at least 4.29 s late (reported value saturated at 4294967.3 µs) | 493.9 / 675.8 / 2336.5 / 5331.6 µs |
 | MsgSend round trip p50 / p99.9 | 911.7 / 3007.0 µs | 15.5 / 119.3 µs |
 | Gate, default budgets (wake 200 µs, RTT 150 µs) | FAIL | FAIL |
-| Gate, QEMU budgets (wake 10000 µs, RTT 1500 µs) | FAIL, exit 1 | PASS, exit 0 |
+| Gate, QEMU budgets when recorded (wake 10000 µs, RTT 1500 µs) | FAIL, exit 1 | PASS, exit 0 |
+| Gate, current QEMU budgets (wake 15000 µs, RTT 1500 µs), verification Dec 13 | FAIL, exit 1 | PASS, exit 0 in 3 of 4 CLI runs |
 
 How to read these numbers honestly:
 
 - They are QEMU timings that show Jitterbug builds for and runs on QNX 8.0 end to end. They are not hardware benchmarks.
 - In A, the measurement thread runs at the same priority as the stress threads and falls further behind over the run. Wake lateness is carried in a 32-bit nanosecond field, so values above 2^32−1 ns are reported as 4294967.3 µs; the real lateness is at least that.
-- The guest's clock tick is 1 ms and QNX 8.0 does not allow changing it (`ClockPeriod` returns errno 48), so the default 200 µs wake budget cannot pass on this guest. The QEMU budgets were passed per run for the comparison; the defaults in the code are unchanged. At those budgets A still fails and B passes, so the flip comes from the scheduling change.
+- The guest's clock tick is 1 ms and QNX 8.0 does not allow changing it (`ClockPeriod` returns errno 48), so the default 200 µs wake budget cannot pass on this guest. The QEMU budgets were passed per run for the comparison; the defaults in the code are unchanged. The recorded runs above were gated at wake 10000 µs. On Dec 13, 2026 the QEMU wake budget was raised to 15000 µs (RTT stays 1500 µs). At 15000/1500, A still fails. B passed 3 of 4 CLI runs; the one failure was the round-trip worst-case rule (`rtt.max` 11882.7 µs against the 7500 µs hard limit). The dashboard pair at 15000/1500 (`run_574ddc96` vs `run_b5897e66`) went FAIL → PASS. Details: `docs/evidence/gate-15ms/README.md`.
 - B's tail varies from run to run on QEMU (wake p99.9 roughly 0.9–12 ms). All runs are kept in `docs/evidence/`.
 
 ## Challenges

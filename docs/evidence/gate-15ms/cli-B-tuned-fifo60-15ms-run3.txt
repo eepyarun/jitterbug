@@ -1,0 +1,29 @@
+
+> jitterbug@0.1.0 gate
+> npm run gate -w backend -- --target 192.168.122.146:7700 --preset tuned-fifo60 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+
+
+> backend@0.1.0 gate
+> tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+
+run run_0077979c started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    657.9    5861.0   10312.5  12918.3  15000   0 (0.00%)
+rtt     20.3     340.0    1321.0   11882.7  1500    16 (0.08%)
+  [ok] wake.miss_ratio: 0.0 <= 0.001
+  [ok] wake.p999: 10312.5 <= 15000
+  [ok] wake.max: 12918.3 <= 75000
+  [ok] rtt.miss_ratio: 0.0008 <= 0.001
+  [ok] rtt.p999: 1321.0 <= 1500
+  [FAIL] rtt.max: 11882.7 <= 7500
+GATE: FAIL: 1 of 6 rules failed (rtt.max)
+report: ./jitterbug-report.json  run=run_0077979c
+npm error Lifecycle script `gate` failed with error:
+npm error code 1
+npm error path /root/jitterbug-live/backend
+npm error workspace backend@0.1.0
+npm error location /root/jitterbug-live/backend
+npm error command failed
+npm error command sh -c tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+exit=1

@@ -1,0 +1,22 @@
+
+> jitterbug@0.1.0 gate
+> npm run gate -w backend -- --target 192.168.122.146:7700 --preset tuned-fifo60 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+
+
+> backend@0.1.0 gate
+> tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+
+run run_83088c42 started on 192.168.122.146:7700; 20s...
+jitterbug-gate  target=192.168.122.146:7700  SCHED_FIFO prio=60  workload=cpu_stress  duration=20s
+metric  p50      p99      p99.9    max      budget  misses
+wake    138.9    1772.8   7447.4   12400.2  15000   0 (0.00%)
+rtt     19.9     104.7    716.0    3835.8   1500    6 (0.03%)
+  [ok] wake.miss_ratio: 0.0 <= 0.001
+  [ok] wake.p999: 7447.4 <= 15000
+  [ok] wake.max: 12400.2 <= 75000
+  [ok] rtt.miss_ratio: 0.0003 <= 0.001
+  [ok] rtt.p999: 716.0 <= 1500
+  [ok] rtt.max: 3835.8 <= 7500
+GATE: PASS: all 6 rules satisfied
+report: ./jitterbug-report.json  run=run_83088c42
+exit=0

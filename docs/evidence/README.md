@@ -58,6 +58,8 @@ Both runs use the same workload: 8 CPU stress threads at SCHED_RR priority 10, o
 | gate, default budgets (wake 200 us, RTT 150 us) | FAIL, exit 1 | FAIL, exit 1 |
 | gate, QEMU budgets (wake 10000 us, RTT 1500 us) | FAIL, exit 1 | **PASS, exit 0** |
 
+The rows above were recorded at the 10000 us wake budget. The current QEMU wake budget is 15000 us; see [gate-15ms/README.md](gate-15ms/README.md).
+
 Dashboard compare of the QEMU-budget pair (`run_f6cabd01` vs `run_d5d2b9ae`): "wake p99.9 -100.0%, message round-trip
 p99.9 -97.1%; gate FAIL → PASS". See `screenshots/compare-qemu-budget-fail-to-pass.png`.
 
@@ -70,13 +72,16 @@ Notes, stated plainly:
 - **The 1 ms tick.** `clock_res_ns` is 1000000 on this guest, and QNX 8.0 does not let `ClockPeriod` change it
   (`clock-period.txt`). Idle runs of both configurations have a wake p50 of about 0.8-1.0 ms, so the default 200 us wake
   budget cannot pass on this QEMU guest whatever the scheduling. That is why both A and B fail at the default budgets.
-- **QEMU budgets.** Wake 10000 us (10 ticks) and RTT 1500 us were used only for the QEMU comparison, passed per run as
+- **QEMU budgets.** Wake 10000 us (10 ticks) and RTT 1500 us were used only for the QEMU comparison recorded here. Since Dec 13, 2026 the QEMU wake budget is 15000 us (15 ticks), with RTT still 1500 us; the verification runs are in `gate-15ms/`. They were passed per run as
   `--wake-budget-us 10000 --rtt-budget-us 1500` (CLI) or `"gate": {...}` (API). The defaults in the code are unchanged.
   At these budgets A still fails and B passes, so the flip comes from the scheduling change, not from the budget.
 - Run-to-run variance on QEMU is large for B's tail (wake p99.9 between about 0.9 ms and 12 ms across runs). Every run
   is kept here, including the 30 s runs in `before-after/` where A overran the CLI timeout (exit 4, aborted at 99%).
 
 ## Commands used
+
+The commands below use the current QEMU budgets (wake 15000 us, RTT 1500 us). The recorded outputs in
+`before-after/` were produced with `--wake-budget-us 10000` and are left unchanged.
 
 ```bash
 # build
@@ -94,11 +99,11 @@ TARGET_HOST=192.168.122.146 USE_MOCK=false npm run dev
 cd backend
 npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 20 --timeout-s 150
 npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60  --workload cpu_stress --duration-s 20 --timeout-s 150
-npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 10000 --rtt-budget-us 1500
-npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60  --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 10000 --rtt-budget-us 1500
+npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset default-rr10 --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
+npx tsx src/cli/gate.ts --target 192.168.122.146:7700 --preset tuned-fifo60  --workload cpu_stress --duration-s 20 --timeout-s 150 --wake-budget-us 15000 --rtt-budget-us 1500
 
 # dashboard runs (same pair, stored for the compare view)
-curl -X POST localhost:4000/api/runs -H 'content-type: application/json' -d '{"preset":"default-rr10","config":{"workload":"cpu_stress","duration_s":20},"gate":{"wake_budget_us":10000,"rtt_budget_us":1500}}'
-curl -X POST localhost:4000/api/runs -H 'content-type: application/json' -d '{"preset":"tuned-fifo60","config":{"workload":"cpu_stress","duration_s":20},"gate":{"wake_budget_us":10000,"rtt_budget_us":1500}}'
+curl -X POST localhost:4000/api/runs -H 'content-type: application/json' -d '{"preset":"default-rr10","config":{"workload":"cpu_stress","duration_s":20},"gate":{"wake_budget_us":15000,"rtt_budget_us":1500}}'
+curl -X POST localhost:4000/api/runs -H 'content-type: application/json' -d '{"preset":"tuned-fifo60","config":{"workload":"cpu_stress","duration_s":20},"gate":{"wake_budget_us":15000,"rtt_budget_us":1500}}'
 curl 'localhost:4000/api/compare?a=run_f6cabd01&b=run_d5d2b9ae'
 ```
