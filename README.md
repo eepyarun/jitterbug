@@ -106,6 +106,8 @@ Embedded and platform engineers, and CI/release engineers, at teams that ship on
 
 ## Screenshots
 
+![Jitterbug board: run A (default SCHED_RR, priority 10) fails and run B (SCHED_FIFO, priority 60) passes all 6 gate rules at the 15000/1500 µs QEMU budgets; message round-trip p99.9 drops 86.3%](docs/images/board-1.jpg)
+
 ![Jitterbug board: the target gate CLI exits 1 for default scheduling and 0 for the tuned run at the 15000/1500 µs QEMU budgets; the AI run explainer names the scheduling change (SCHED_FIFO, priority 60, mlockall); the worst-case wake-up latency stays within budget and all 6 rules pass](docs/images/board-2.jpg)
 
 Real QNX 8.0 runs (QEMU guest, banner "QNX 8.0.0 LIVE TARGET"):
