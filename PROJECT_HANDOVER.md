@@ -170,6 +170,7 @@ Compare: http://localhost:3000/compare?a=run_574ddc96&b=run_b5897e66 ("gate FAIL
 - Branch `publish` in `/root/jitterbug-live`, based on `5f6950f` ("Jitterbug: real-time deadline budgets enforced in CI on QNX 8.0"), the single commit published as GitHub `main`.
 - Baseline `git status` before this work: only `package-lock.json` modified by `npm install` (not committed; restored before committing).
 - `git log -n 5` in `/root/jitterbug-live` showed only `5f6950f` (the publish branch is a single squashed commit).
+- Dec 13 follow-up (docs only): pushed e5910e7 and ec5e487 to GitHub main; later docs-only commit adds a "Test it yourself (judges)" section to the README, short versions in the submission docs, troubleshooting guidance that B failing is first a 200/150 budget issue, and demo-script budget and "try it yourself" beats. Simulated CLI check at 200/150: A failed 3 of 3 (exit 1), B passed 3 of 3 (exit 0).
 - Older WSL working repo `/root/jitterbug` is at d40cb74 (stale; history of the build).
 
 ### Baseline checks (Dec 13, 2026, `/root/jitterbug-live`, Node v20.20.2)

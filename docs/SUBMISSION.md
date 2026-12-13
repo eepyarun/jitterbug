@@ -99,6 +99,14 @@ How to read these numbers honestly:
 - **More metrics.** Interrupt latency and context-switch latency, and longer soak runs for rare tail events.
 - **Clock-tick awareness.** Record and surface the target's clock resolution so budgets are set relative to what the target can actually resolve.
 
+## How judges can test it
+
+**A and B.** A is QNX's default scheduling (SCHED_RR, priority 10): the periodic task takes turns with other threads at the same priority, so under load it can wake up late. B is the real-time fix (SCHED_FIFO, priority 60, memory locked): the task runs at a high fixed priority without time-slicing.
+
+- **No QNX needed (about 2 min, simulated):** `npm install`, then `npm run dev`, and open http://localhost:3000. The banner says "SIMULATED TARGET"; the numbers are synthetic. Keep the default budgets (200/150). Workload **CPU stress**, preset **Default (SCHED_RR, prio 10)**, **Start run**: GATE FAIL. Preset **Tuned (SCHED_FIFO, prio 60)**, **Start run**: GATE PASS. Then **Compare with previous run**. CLI: `npm run gate -- --simulate --preset default-rr10 --workload cpu_stress --wake-budget-us 200 --rtt-budget-us 150` (FAIL, exit 1) and the same with `--preset tuned-fifo60` (PASS, exit 0). Checked on Dec 13, 2026: simulated A failed 3 of 3 CLI runs and B passed 3 of 3.
+- **Real QNX 8.0 in QEMU:** see the README section "Build & run on QNX 8.0". **Set Wake-up 15000 and MsgSend RTT 1500 in Run setup, or pass `--wake-budget-us 15000 --rtt-budget-us 1500`.** The guest's clock ticks every 1 ms (`ClockPeriod` is unsupported, errno 48), so the 200/150 hardware defaults fail every run, A and B alike. B can occasionally fail on a QEMU spike (3 of 4 CLI runs passed at 15000/1500); re-run it.
+- **Reading the verdict:** "GATE PASS" or "GATE FAIL", with "n of m failed" on a fail; red histogram bars are "bars at or past the budget"; the rule under the budgets reads "Gate: ≤ 0.1% misses, p99.9 ≤ budget, max ≤ 5× budget." 4294967.3 µs is a capped floor meaning "at least 4.29 s late".
+
 ## Why teams would adopt this tomorrow
 
 - **It fits the pipeline they already have.** One command, a JSON report and exit codes; no new dashboard to operate for CI.

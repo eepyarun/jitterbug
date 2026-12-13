@@ -1,6 +1,8 @@
 # Jitterbug: video production script
 
 > **Update Dec 13, 2026:** the QEMU wake-up budget is now **15000 µs** (RTT 1500 µs); earlier recorded runs and screenshots used 10000 µs. For a live recording by Arun, use `docs/DEMO_SCRIPT.md` (2:55), which has the current commands at 15000/1500. Any command below that passes `--wake-budget-us 10000` should use `--wake-budget-us 15000`.
+>
+> **Judges / testing note (Dec 13, 2026):** the live script `docs/DEMO_SCRIPT.md` now shows the budgets being set to 15000/1500 for the QEMU guest (the 200/150 defaults are for real hardware and fail every run on this guest), and ends with a 10 s "Try it yourself" beat: `npm run dev` with the simulated target, no QNX needed, or the QEMU path with 15000/1500. The README section "Test it yourself (judges)" has the steps.
 
 Production script for an **automated / screen-captured recording** with a **generated voiceover**. Total length **2:40** (limit 3:00; keep the final cut under 2:50). No music, no background audio other than the voiceover. Avoid third-party logos and trademarks on screen beyond what is unavoidable (hide browser bookmarks, OS taskbars with branded icons, account names and avatars).
 

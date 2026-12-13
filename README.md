@@ -25,6 +25,50 @@ Formerly called *RT-Jitter Lab*. Source of truth: `docs/SPEC.md` (features, demo
 
 Real-time systems do not fail on the average; they fail in the worst case. A control loop, sensor pipeline or audio/display path can look perfectly healthy in average-latency measurements and still miss a deadline once in a while under load, and that rare miss is what shows up in the field as a dropped frame, a late actuator command or a watchdog event. Tail-latency regressions are invisible to ordinary functional tests and to mean-latency benchmarks. Today, finding them is usually manual and late: ad hoc traces, oscilloscope or logic-analyser sessions, and hardware-in-the-loop lab time, often after the change that caused the regression has already landed.
 
+## Test it yourself (judges)
+
+**A and B.** A is QNX's default scheduling, "Default (SCHED_RR, prio 10)": the periodic task shares the CPU in turns with everything else at the same priority, so under load it can wake up late. B is the real-time fix, "Tuned (SCHED_FIFO, prio 60)": the task runs at a high fixed priority without time-slicing, and its memory is locked so page faults can't delay it.
+
+### Path 1: no QNX needed (about 2 min, simulated target)
+
+Needs Node.js 20 or newer. The backend runs an in-process simulated QNX probe; the banner says **"SIMULATED TARGET / In-process fake probe speaking wire protocol v1. Numbers are synthetic, not measured on QNX."** These numbers are not QNX measurements.
+
+```bash
+npm install
+npm run dev        # dashboard http://localhost:3000, backend http://localhost:4000
+```
+
+In the dashboard, leave the budgets at their defaults (Wake-up 200, MsgSend RTT 150):
+
+1. **Run setup:** Workload **CPU stress**, Scheduling preset **Default (SCHED_RR, prio 10)** → **Start run**. After 15 s: **GATE FAIL**, "6 of 6 failed".
+2. Change the preset to **Tuned (SCHED_FIFO, prio 60)** → **Start run**. After 15 s: **GATE PASS**, "6/6 rules".
+3. Click **Compare with previous run**: A (default) FAIL → B (tuned) PASS.
+
+CLI gate, same simulated target:
+
+```bash
+npm run gate -- --simulate --preset default-rr10 --workload cpu_stress --wake-budget-us 200 --rtt-budget-us 150   # GATE: FAIL, exit 1
+npm run gate -- --simulate --preset tuned-fifo60  --workload cpu_stress --wake-budget-us 200 --rtt-budget-us 150   # GATE: PASS, exit 0
+echo $?
+```
+
+Checked on Dec 13, 2026 (simulated, synthetic): CLI A failed 3 of 3 runs (exit 1, 6 of 6 rules failed); CLI B passed 3 of 3 (exit 0, all 6 rules satisfied, 0 misses). Two dashboard-style API pairs at the default 15 s also gave A FAIL (6 of 6) and B PASS. Example CLI run: A wake p99.9 4039.3 µs and RTT p99.9 3201.0 µs; B wake p99.9 54.8 µs and RTT p99.9 42.2 µs.
+
+### Path 2: real QNX 8.0 in QEMU
+
+Build and start the guest as in [Build & run on QNX 8.0](#build--run-on-qnx-80). The banner must read **"QNX 8.0.0 LIVE TARGET"**.
+
+> **On the QEMU guest, set Wake-up 15000 and MsgSend RTT 1500 in Run setup**, or pass `--wake-budget-us 15000 --rtt-budget-us 1500` to the CLI.
+
+Why: the QEMU guest's clock ticks every 1 ms, and QNX 8.0 does not let `ClockPeriod` change it (errno 48). The 200/150 defaults are meant for real hardware; on this guest they fail every run, A and B alike. A tuned run that fails at 200/150 can pass at 15000/1500. In the Dec 13 verification at 15000/1500, A failed (exit 1) and B passed in 3 of 4 CLI runs; the dashboard pair went FAIL → PASS. B can occasionally fail on a QEMU spike (the one failure was a single slow round trip), so **if B fails, check the budgets first, then run B again.**
+
+### How to read the verdict
+
+- **GATE PASS** / **GATE FAIL** is the verdict badge. Next to it: "6/6 rules" on a pass, or "n of m failed" on a fail (for example "6 of 6 failed").
+- In the histograms, the caption says "bars at or past the budget are red": those bars hold samples that were at or over the budget.
+- Under the budgets in Run setup: "Gate: ≤ 0.1% misses, p99.9 ≤ budget, max ≤ 5× budget." A run passes only if all three hold for both wake-up and round trip (6 rules).
+- **4294967.3 µs** is a capped value, not a measurement: it means "at least 4.29 s late".
+
 ## What changes with Jitterbug
 
 - **A deadline budget becomes a CI check.** `jitterbug-gate` runs a measurement on the QNX target under a defined workload, checks p99.9, miss ratio and worst case against your budgets, writes `jitterbug-report.json`, and exits non-zero when a budget is broken.
