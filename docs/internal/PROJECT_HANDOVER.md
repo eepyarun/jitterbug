@@ -247,7 +247,7 @@ No numeric scores are given, because none were measured. Remarks only.
 
 ## 13. Remaining checklist
 
-- [ ] Arun records the demo video (`docs/DEMO_SCRIPT.md`), uploads it, and `<<YouTube URL>>` is filled in `docs/SUBMISSION.md`, `docs/DEVPOST_SUBMISSION.md` and the Devpost file.
+- [ ] Arun records the demo video (`docs/internal/DEMO_SCRIPT.md`), uploads it, and `<<YouTube URL>>` is filled in `docs/SUBMISSION.md`, `docs/DEVPOST_SUBMISSION.md` and the Devpost file.
 - [ ] Arun pastes the Devpost write-up and submits under Developer Tooling & Host Tools.
 - [ ] After the freeze, if allowed: P1 aborted-run gate display; P2 items in section 9.
 - [ ] Later: aarch64le build, hardware runs.

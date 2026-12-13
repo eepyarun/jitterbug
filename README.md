@@ -2,7 +2,32 @@
 
 **Real-time deadline budgets, enforced in CI, on the actual QNX target.**
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![QNX 8.0](https://img.shields.io/badge/QNX-8.0-3aa675.svg)](#build--run-on-qnx-80)
+[![Node.js 20+](https://img.shields.io/badge/Node.js-%E2%89%A520-43853d.svg)](#quick-start)
+[![Demo video](https://img.shields.io/badge/Demo%20video-YouTube-c4302b.svg)](https://www.youtube.com/watch?v=HT6x2hSi-a8)
+
+![Jitterbug: "Fail the build. Prove the fix." Title card with the Jitterbug dashboard showing wake-up and MsgSend round-trip histograms and a GATE FAIL card for deadline misses under load](docs/images/thumbnail.jpg)
+
 > **Track:** QNX Global Hackathon · **Developer Tooling & Host Tools** category · aiming at the **Best use of QNX-specific Technologies** bonus.
+
+## Contents
+
+- [Result on QNX 8.0 (QEMU)](#result-on-qnx-80-qemu)
+- [The problem](#the-problem)
+- [Test it yourself (judges)](#test-it-yourself-judges)
+- [What changes with Jitterbug](#what-changes-with-jitterbug)
+- [Who it is for](#who-it-is-for)
+- [Screenshots](#screenshots)
+- [Quick start](#quick-start)
+- [Architecture](#architecture)
+- [Build & run on QNX 8.0](#build--run-on-qnx-80)
+- [CLI gate](#cli-gate)
+- [Add it to your pipeline](#add-it-to-your-pipeline)
+- [Demo data (seeded history)](#demo-data-seeded-history)
+- [Limitations](#limitations)
+- [Layout](#layout)
+- [Licence](#licence)
 
 ## Result on QNX 8.0 (QEMU)
 
@@ -81,6 +106,8 @@ Why: the QEMU guest's clock ticks every 1 ms, and QNX 8.0 does not let `ClockPer
 Embedded and platform engineers, and CI/release engineers, at teams that ship on QNX (automotive ADAS and digital cockpit, robotics, medical devices, industrial control), and the release and safety leads who need evidence that timing requirements held for a given build.
 
 ## Screenshots
+
+![Jitterbug board: the target gate CLI exits 1 for default scheduling and 0 for the tuned run at the 15000/1500 µs QEMU budgets; the AI run explainer names the scheduling change (SCHED_FIFO, priority 60, mlockall); the worst-case wake-up latency stays within budget and all 6 rules pass](docs/images/board-2.jpg)
 
 Real QNX 8.0 runs (QEMU guest, banner "QNX 8.0.0 LIVE TARGET"):
 
@@ -290,7 +317,7 @@ The seed data is synthetic (generated for the mock), not measured on QNX.
 - `backend/` collector (Fastify REST + SSE), simulated probe, CLI gate, run store.
 - `backend/target/` on-target QNX C code (`jitterbug-probe`, `jitterbug-echo`, `jitterbug-stress`, `/dev/jitterbug` resource manager) and QEMU scripts.
 - `frontend/` Next.js 14 dashboard.
-- `docs/` spec, API contract, mock data, change log, submission draft and video script; `docs/evidence/` real QNX run evidence; `docs/images/` screenshots.
+- `docs/` spec, API contract, mock data, change log, submission drafts and video script; `docs/evidence/` real QNX run evidence; `docs/images/` screenshots and overview images; `docs/devpost-assets/` Devpost gallery images; `docs/internal/` internal build notes and earlier recording scripts.
 - `scripts/qnx/` build, deploy, run and evidence scripts for the QNX 8.0 QEMU target.
 - `target/Makefile` wrapper so `make -C target` builds the on-target binaries; `tools/qnx-syntax-check/` host-gcc syntax check of the QNX code paths.
 

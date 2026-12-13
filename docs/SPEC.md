@@ -2,7 +2,7 @@
 
 A real-time determinism profiler and CI gate for **QNX 8.0**. It measures how late a high-priority periodic task wakes up and how long a native `MsgSend`/`MsgReceive`/`MsgReply` round trip takes on a QNX target while the system is under load, shows the distribution and worst case, compares two scheduling configurations side by side, and **fails a build when a deadline slips**.
 
-This file is the source of truth for features. `docs/API_CONTRACT.md` is the source of truth for schemas/APIs. `docs/MOCK_DATA.json` is the source of truth for example payloads. Workers start from a blank memory: everything you need is in these three files plus `AGENTS.md`.
+This file is the source of truth for features. `docs/API_CONTRACT.md` is the source of truth for schemas/APIs. `docs/MOCK_DATA.json` is the source of truth for example payloads. Workers start from a blank memory: everything you need is in these three files plus `docs/internal/AGENTS.md`.
 
 Dates are Dubai time (UTC+4) unless stated. Hackathon deadline: **Tue 15 Dec 2026, 2:00 PM EST = 11:00 PM Dubai**. Spec written Thu 10 Dec ~11:40 PM Dubai → ~5 days.
 
@@ -93,7 +93,7 @@ Repo root = the git repo. Each agent works in its own git worktree/branch and ma
 ├─ package.json                 Boss (exact content in Appendix A; created BEFORE workers start)
 ├─ .env.example                 Boss (Appendix B)
 ├─ .gitignore, .editorconfig    Boss
-├─ AGENTS.md, .cursor/**        Boss (existing)
+├─ docs/internal/AGENTS.md, .cursor/**        Boss (existing)
 ├─ .github/workflows/ci.yml     Boss (calls npm scripts; example gate job)
 ├─ docs/
 │  ├─ SPEC.md, API_CONTRACT.md, MOCK_DATA.json   Architect (read-only for everyone after Phase 1)

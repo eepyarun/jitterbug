@@ -1,6 +1,8 @@
 # Jitterbug: 2:55 demo script
 
-For Arun to record on his PC. Total length **2:55** (limit 3:00). The older production script for the generated cut is `docs/VIDEO_SCRIPT.md`.
+> **Superseded:** this recording script was written before the final demo video and is kept for reference only. The final video is at https://www.youtube.com/watch?v=HT6x2hSi-a8. Where the narration below differs from the video, the video and the README are authoritative.
+
+For Arun to record on his PC. Total length **2:55** (limit 3:00). The older production script for the generated cut is `docs/internal/VIDEO_SCRIPT.md`.
 
 All footage comes from the real QNX 8.0 QEMU guest. QEMU timings show that Jitterbug runs on QNX; they are not hardware benchmarks. If any shot falls back to simulated or mock data, say so in the narration. Keep licence keys, emails and personal paths off screen.
 
