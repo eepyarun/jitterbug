@@ -1,5 +1,7 @@
 # Jitterbug: video production script
 
+> **Update Dec 13, 2026:** the QEMU wake-up budget is now **15000 µs** (RTT 1500 µs); earlier recorded runs and screenshots used 10000 µs. For a live recording by Arun, use `docs/DEMO_SCRIPT.md` (2:55), which has the current commands at 15000/1500. Any command below that passes `--wake-budget-us 10000` should use `--wake-budget-us 15000`.
+
 Production script for an **automated / screen-captured recording** with a **generated voiceover**. Total length **2:40** (limit 3:00; keep the final cut under 2:50). No music, no background audio other than the voiceover. Avoid third-party logos and trademarks on screen beyond what is unavoidable (hide browser bookmarks, OS taskbars with branded icons, account names and avatars).
 
 All QNX footage must be captured from the real QNX 8.0 QEMU guest. Dashboard shots should use the collector pointed at the real target (`TARGET_HOST=<guest-ip>`), so the badge shows QNX, not `SIMULATED`. If any shot falls back to simulated or mock data, the narration must say so.
