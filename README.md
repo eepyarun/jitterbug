@@ -31,7 +31,7 @@
 
 ## Result on QNX 8.0 (QEMU)
 
-> **On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. The tuned configuration (SCHED_FIFO, priority 60, memory locked) held wake-up p99 at 675.8 µs and cut message round-trip p99.9 from 3007.0 µs to 119.3 µs (about 25×). With budgets sized for the QEMU guest, Jitterbug's gate turned that difference into an automatic FAIL → PASS. The demo video shows a newer pair recorded at the 15000/1500 µs QEMU budgets: wake-up p99.9 went from the saturated ceiling to 3375.5 µs, and round-trip p99.9 from 7052.5 µs to 969.7 µs (−86%).**
+> **On QNX 8.0 in QEMU, default scheduling under CPU load let the periodic loop fall seconds behind its deadlines. In the demo video's pair, recorded at the 15000/1500 µs QEMU budgets, the tuned configuration (SCHED_FIFO, priority 60, memory locked) brought wake-up p99.9 down to 3375.5 µs and cut message round-trip p99.9 from 7052.5 µs to 969.7 µs (−86%), and Jitterbug's gate went from FAIL to PASS. An earlier recorded pair showed the same pattern: the tuned run held wake-up p99 at 675.8 µs, and message round-trip p99.9 fell from 3007.0 µs to 119.3 µs.**
 
 | CPU stress, 1 ms period, 20 s | A: default `SCHED_RR` prio 10 | B: `SCHED_FIFO` prio 60 + `mlockall` |
 |---|---|---|
@@ -40,10 +40,9 @@
 | Gate, default budgets (wake 200 µs, RTT 150 µs) | FAIL | FAIL |
 | Gate, QEMU budgets (wake 15000 µs, RTT 1500 µs), verification Dec 13 | FAIL (exit 1) | PASS (exit 0) in 3 of 4 CLI runs; see note |
 
-These are **QEMU timings, not hardware benchmarks**. The guest runs with a 1 ms clock tick that QNX 8.0 does not allow changing (`ClockPeriod` returns errno 48), so both configurations fail the default 200 µs wake budget; the QEMU budgets were passed per run and the code defaults are unchanged. The latency rows above come from the earlier recorded runs. Those runs, and the screenshots below, were gated at the earlier QEMU wake budget of 10000 µs (10 ticks), where A failed and B passed. On Dec 13, 2026 the QEMU wake budget was raised to **15000 µs (15 ticks)**, with RTT kept at 1500 µs. In the verification pass at 15000/1500 (`docs/evidence/gate-15ms/`), CLI run A failed (exit 1), and CLI run B passed (exit 0) in 3 of 4 runs. The one B failure was the round-trip worst-case rule (`rtt.max` 11882.7 µs > 7500 µs), not wake-up. The dashboard pair at 15000/1500 went FAIL → PASS (`run_574ddc96` vs `run_b5897e66`). B's tail varies between runs on QEMU (wake p99.9 roughly 0.9–12 ms); every run is kept in `docs/evidence/`.
+These are **QEMU timings, not hardware benchmarks**. The guest runs with a 1 ms clock tick that QNX 8.0 does not allow changing (`ClockPeriod` returns errno 48), so both configurations fail the default 200 µs wake budget; the QEMU budgets were passed per run and the code defaults are unchanged. The latency rows above come from the earlier recorded runs. Those runs, and the QNX screenshots labelled with a 10 ms budget, were gated at the earlier QEMU wake budget of 10000 µs (10 ticks), where A failed and B passed. On Dec 13, 2026 the QEMU wake budget was raised to **15000 µs (15 ticks)**, with RTT kept at 1500 µs. In the verification pass at 15000/1500 (`docs/evidence/gate-15ms/`), CLI run A failed (exit 1), and CLI run B passed (exit 0) in 3 of 4 runs. The one B failure was the round-trip worst-case rule (`rtt.max` 11882.7 µs > 7500 µs), not wake-up. The dashboard pair at 15000/1500 went FAIL → PASS (`run_574ddc96` vs `run_b5897e66`). B's tail varies between runs on QEMU (wake p99.9 roughly 0.9–12 ms); every run is kept in `docs/evidence/`.
 
 Jitterbug is a host-side developer tool plus a small set of QNX target programs that measure real-time scheduling jitter and tail latency (periodic wake-up latency and native `MsgSend` round trips) on QNX 8.0, evaluate the result against p99, p99.9 and worst-case budgets, and fail the build when a deadline budget is broken. It ships a live dashboard, an A/B compare view that proves whether a scheduling fix actually worked, and a CI gate CLI with deterministic exit codes.
-
 
 ## The problem
 

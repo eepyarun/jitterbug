@@ -40,4 +40,4 @@ npm run target:down
 - `E_SCHED ... errno=1`: the probe isn't running as root.
 - `E_SPAWN name_open`: jitterbug-echo isn't in `--bindir`, or it couldn't attach its name (it needs PROCMGR_AID_PUBLIC_CHANNEL; root has it).
 - sshd won't start in the SDP 8.0 image: add `sshd-auth` to the image (qnx-porter note, unverified), or pass extra flags with `MKQNXIMAGE_EXTRA`.
-- Wake latencies quantised to about 1 ms: check `clock_res_ns` in `npm run target:status`, then raise the budgets (SPEC risk 1).
+- Wake latencies quantised to about 1 ms: check `clock_res_ns` in `npm run target:status`, then raise the budgets.
