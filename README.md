@@ -112,9 +112,9 @@ Embedded and platform engineers, and CI/release engineers, at teams that ship on
 
 Real QNX 8.0 runs (QEMU guest, banner "QNX 8.0.0 LIVE TARGET"):
 
-| Live run on QNX 8.0 | Tuned run B, QEMU budgets: GATE PASS |
+| Run A, default scheduling on QNX 8.0: GATE FAIL | Tuned run B, QEMU budgets: GATE PASS |
 |---|---|
-| ![Live run on QNX 8.0 in QEMU](docs/images/qnx-live-run.png) | ![Run B with GATE PASS](docs/images/qnx-run-B-pass.png) |
+| ![Run A, default scheduling on QNX 8.0 in QEMU, GATE FAIL](docs/images/qnx-live-run.png) | ![Run B with GATE PASS](docs/images/qnx-run-B-pass.png) |
 
 | A/B compare on QNX: default scheduling FAIL → tuned PASS (QEMU budgets) |
 |---|
