@@ -44,7 +44,6 @@ These are **QEMU timings, not hardware benchmarks**. The guest runs with a 1 ms 
 
 Jitterbug is a host-side developer tool plus a small set of QNX target programs that measure real-time scheduling jitter and tail latency (periodic wake-up latency and native `MsgSend` round trips) on QNX 8.0, evaluate the result against p99, p99.9 and worst-case budgets, and fail the build when a deadline budget is broken. It ships a live dashboard, an A/B compare view that proves whether a scheduling fix actually worked, and a CI gate CLI with deterministic exit codes.
 
-Formerly called *RT-Jitter Lab*. Source of truth: `docs/SPEC.md` (features, demo script) and `docs/API_CONTRACT.md` (endpoints and schemas). Contract changes are logged in `docs/CHANGES.md`.
 
 ## The problem
 
@@ -148,30 +147,7 @@ Copy `.env.example` to `.env` to change settings. With `TARGET_HOST` unset, the 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph Host["Host (Linux, or Windows 11 + WSL2 Ubuntu 22.04)"]
-    UI["Next.js dashboard :3000"]
-    API["Fastify collector :4000<br/>REST + SSE, stats, gate, run store"]
-    CLI["jitterbug-gate CLI<br/>exit 0/1/2/3/4/5"]
-    CI["CI pipeline"]
-    SIM["Simulated probe<br/>(same wire protocol)"]
-    STORE[("DATA_DIR/runs/*.json")]
-  end
-  subgraph QNX["QNX 8.0 target (x86_64 QEMU quickstart image)"]
-    PROBE["jitterbug-probe<br/>wake task + MsgSend client<br/>TCP :7700, /dev/jitterbug resmgr"]
-    ECHO["jitterbug-echo<br/>name_attach jitterbug_echo"]
-    STRESS["jitterbug-stress<br/>CPU / I/O load"]
-  end
-  UI -- "REST + SSE" --> API
-  CI --> CLI
-  CLI --> API
-  API -- "NDJSON over TCP (host connects)" --> PROBE
-  API -. "TARGET_HOST unset" .-> SIM
-  PROBE -- "MsgSend / MsgReply" --> ECHO
-  PROBE -- "spawn / stop" --> STRESS
-  API --- STORE
-```
+![Jitterbug architecture: the probe and /dev/jitterbug resource manager on the QNX 8.0 target, the CI rule gate returning exit 1 or exit 0, and the dashboard with the run explainer](docs/images/architecture.jpg)
 
 A run: the dashboard or CLI asks the collector to start a run; the collector connects to the probe on TCP 7700 and sends `START`; the probe applies the requested scheduling, starts `jitterbug-echo` and (for stress workloads) `jitterbug-stress`, and streams sample batches as NDJSON; the collector computes histograms, percentiles, windows and spikes, pushes live updates to the dashboard over SSE, evaluates the gate at the end and stores the run.
 
@@ -317,7 +293,7 @@ The seed data is synthetic (generated for the mock), not measured on QNX.
 - `backend/` collector (Fastify REST + SSE), simulated probe, CLI gate, run store.
 - `backend/target/` on-target QNX C code (`jitterbug-probe`, `jitterbug-echo`, `jitterbug-stress`, `/dev/jitterbug` resource manager) and QEMU scripts.
 - `frontend/` Next.js 14 dashboard.
-- `docs/` spec, API contract, mock data, change log, submission drafts and video script; `docs/evidence/` real QNX run evidence; `docs/images/` screenshots and overview images; `docs/devpost-assets/` Devpost gallery images; `docs/internal/` internal build notes and earlier recording scripts.
+- `docs/` `docs/MOCK_DATA.json` demo data, `docs/KNOWN_LIMITATIONS.md`, `docs/examples/` CI example, `docs/evidence/` real QNX 8.0 run evidence, `docs/images/` screenshots and overview images.
 - `scripts/qnx/` build, deploy, run and evidence scripts for the QNX 8.0 QEMU target.
 - `target/Makefile` wrapper so `make -C target` builds the on-target binaries; `tools/qnx-syntax-check/` host-gcc syntax check of the QNX code paths.
 
